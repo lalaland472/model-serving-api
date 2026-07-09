@@ -1,0 +1,30 @@
+[
+  {
+    "batch_size": 1,
+    "total_tokens": 27,
+    "time_seconds": 1.34,
+    "throughput_tps": 20.09,
+    "avg_latency_ms": 1344.1
+  },
+  {
+    "batch_size": 2,
+    "total_tokens": 91,
+    "time_seconds": 4.5,
+    "throughput_tps": 20.23,
+    "avg_latency_ms": 2249.4
+  },
+  {
+    "batch_size": 4,
+    "total_tokens": 219,
+    "time_seconds": 10.66,
+    "throughput_tps": 20.54,
+    "avg_latency_ms": 2665.3
+  },
+  {
+    "batch_size": 8,
+    "total_tokens": 438,
+    "time_seconds": 25.51,
+    "throughput_tps": 17.17,
+    "avg_latency_ms": 3189.2
+  }
+]
