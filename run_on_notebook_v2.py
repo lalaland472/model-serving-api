@@ -63,16 +63,22 @@ def check_gpu():
     return gpu.stdout.strip()
 
 def install_vllm():
-    print("  安装 vLLM (约2-3分钟)...")
-    result = subprocess.run(
-        [sys.executable, "-m", "pip", "install", "vllm", "-q"],
-        capture_output=True, text=True,
-        timeout=300
-    )
-    if result.returncode != 0:
-        print(f"  ⚠️ 安装可能有问题: {result.stderr[-200:]}")
-    else:
-        print("  ✅ vLLM 安装完成")
+    print("  检查 vLLM...")
+    try:
+        import vllm
+        print(f"  ✅ vLLM {vllm.__version__} 已安装，跳过下载")
+        return
+    except ImportError:
+        print("  ⚠️ 未安装，正在安装 (约2-3分钟)...")
+        result = subprocess.run(
+            [sys.executable, "-m", "pip", "install", "vllm", "-q"],
+            capture_output=True, text=True,
+            timeout=300
+        )
+        if result.returncode != 0:
+            print(f"  ⚠️ 安装失败: {result.stderr[-200:]}")
+        else:
+            print("  ✅ vLLM 安装完成")
 
 def check_env():
     import torch
